@@ -6,10 +6,13 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
       OVERPASS_URL: ${OVERPASS_URL:-https://overpass-api.de/api/interpreter}
+      OSM_DATA_DIR: /app/osm-data
+      DISCOVERY_SOURCE: osm_file
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - lead_data:/app/data
+      - ./osm-data:/app/osm-data:ro
     restart: unless-stopped
   n8n:
     image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-latest}
