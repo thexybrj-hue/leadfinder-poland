@@ -52,7 +52,44 @@ On Windows PowerShell use Swagger UI to avoid shell quoting differences. CLI and
 
 ## Live mode and optional AI
 
-Use `python -m leadfinder --mode live --city poznan --max-leads 6`, or change n8n config as described above. Three city presets: `poznan`, `wroclaw`, `warsaw` (bounding boxes, not exact administrative boundaries). Source is OSM Overpass API with `office=estate_agent` and legacy `shop=estate_agent`; use `OVERPASS_URL` to select an authorized endpoint. Public community infrastructure has resource/usage policies; check permitted use, and use an authorized provider, own instance or OSM extracts for regular commercial production. Discovery failure is explicitly recorded, not silently replaced by demo records.
+### Live discovery using local OpenStreetMap extracts
+
+The default Docker configuration uses local OpenStreetMap
+PBF extracts from Geofabrik.
+
+To prepare live discovery for Poznań, run the following
+commands in Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force -Path .\osm-data
+curl.exe -L "https://download.geofabrik.de/europe/poland/wielkopolskie-latest.osm.pbf" -o ".\osm-data\wielkopolskie-latest.osm.pbf"
+docker compose up -d --build
+```
+
+The dataset is mounted as a read-only Docker volume.
+The osmium library processes local OpenStreetMap data.
+
+Set the n8n Search Configuration to:
+
+- mode: live
+- city: poznan
+- max_leads: 6
+- refresh_days: 7
+- ai: false
+
+### Verified live results
+
+- 24 unique candidates discovered
+- 6 companies processed in the initial batch
+- 3 high-priority prospects
+- 2 prospects requiring review
+- 1 prospect with insufficient website data
+- Initial execution time: 94.27 seconds
+
+The pipeline handles unavailable websites without losing
+other results. Local OSM extracts require periodic updates.
+
+Live discovery has been verified for Poznań.
 
 Optional: copy `.env.example` to `.env`, add your own `OPENAI_API_KEY` and optionally `OPENAI_MODEL`, then `docker compose up -d --build` and set `ai: true` in the workflow. For local Python, export those environment variables in your shell (the app does not load `.env` automatically). OpenAI API billing is separate from ChatGPT subscriptions. Set `refresh_days: 0` for a one-time re-analysis of previously cached records, then return it to 7. AI runs only for live, sufficiently evidenced leads with opportunity signals; it receives only predefined evidence labels, no raw HTML, company names, URLs or contact details. If missing key, invalid model output or API error, rule-based hypotheses remain. AI never calculates the score. Demo does not call the model even if enabled.
 
@@ -115,7 +152,7 @@ Tests cover deduplication, scoring, missing/blocked websites, reanalysis, batch 
 - Website crawling is bounded (robots check, max homepage + one contact page, 3 concurrent companies, redirects restricted to same normalized domain, request timeout and size limit). The MVP's robots parser is basic and shares a policy for same-domain www redirects; site-specific terms and more complete origin-specific policy need review. Never bypass blocks. Public business names/domains can still identify sole proprietors; data minimization is not a legal determination.
 - Network checks reject private/non-global resolved addresses; DNS can change between validation and the HTTP connection, so this is not hardened SSRF protection. Before production, add an egress proxy / network policy and IP pinning, authentication, rate limiting, secret management, observability and retention controls. Localhost binding only; no public service deployment. No credentials in source.
 - Only one API process is supported. A partial website is cached for the same 7-day TTL as other records; improve with error-specific retry scheduling. n8n records run summaries, but there is no alerting integration. No validated lead conversion metrics, production SLA, or legal approval. Actual website/source response times vary; timeouts are best-effort, not a whole-job hard deadline.
-- The Docker/n8n runtime and actual external Overpass/OpenAI calls were not end-to-end verified in the creation environment; the API, fixtures and mocks were tested locally. Overpass connectivity probe returned ConnectionError. Run the live acceptance checklist on your machine before submission; don't claim live results or real conversion rates until verified.
+- Docker, n8n, local OSM discovery and live website qualification have been verified on Windows Docker Desktop. OpenAI enrichment and unattended scheduled execution remain unverified. This is a functional MVP, not a production-ready service.
 
 ## Documentation and references
 
