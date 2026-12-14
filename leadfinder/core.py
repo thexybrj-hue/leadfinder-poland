@@ -206,6 +206,9 @@ def parse_discovery(elements, city, mode):
 def discover(city, mode):
     if mode == 'demo':
         elements = json.loads((Path(__file__).parent / 'fixture.json').read_text())['elements']
+    elif os.getenv('DISCOVERY_SOURCE') == 'osm_file':
+        from .osm_source import discover_osm
+        elements = discover_osm(city, CITIES[city][1])
     else:
         bbox = ','.join(map(str,CITIES[city][1]))
         q = f'[out:json][timeout:20];(nwr["office"="estate_agent"]({bbox});nwr["shop"="estate_agent"]({bbox}););out tags;'
