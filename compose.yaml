@@ -1,0 +1,29 @@
+services:
+  lead-api:
+    build: .
+    environment:
+      DB_PATH: /app/data/leads.sqlite3
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OVERPASS_URL: ${OVERPASS_URL:-https://overpass-api.de/api/interpreter}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - lead_data:/app/data
+    restart: unless-stopped
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-latest}
+    environment:
+      GENERIC_TIMEZONE: Europe/Warsaw
+      TZ: Europe/Warsaw
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: 'true'
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - lead-api
+    restart: unless-stopped
+volumes:
+  lead_data:
+  n8n_data:

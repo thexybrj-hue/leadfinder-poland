@@ -1,0 +1,155 @@
+[
+    {
+        "key": "alpha.example",
+        "name": "Alpha Realty (DEMO)",
+        "city": "Poznań",
+        "website": "https://alpha.example/",
+        "source": "fixture:node/1",
+        "score": 100,
+        "priority": "high",
+        "website_status": "ok",
+        "contact_page": "https://alpha.example/kontakt",
+        "evidence": [
+            {
+                "id": "category",
+                "points": 25,
+                "description": "Agency category from discovery source",
+                "url": "fixture:node/1"
+            },
+            {
+                "id": "website",
+                "points": 10,
+                "description": "Public HTML homepage retrieved",
+                "url": "https://alpha.example/"
+            },
+            {
+                "id": "listings",
+                "points": 25,
+                "description": "Property listings / offer link found",
+                "url": "https://alpha.example/"
+            },
+            {
+                "id": "form",
+                "points": 20,
+                "description": "Visible form with multiple input fields found",
+                "url": "https://alpha.example/"
+            },
+            {
+                "id": "multilingual",
+                "points": 10,
+                "description": "At least two languages in alternate links",
+                "url": "https://alpha.example/"
+            },
+            {
+                "id": "contact",
+                "points": 10,
+                "description": "Contact page link found",
+                "url": "https://alpha.example/"
+            }
+        ],
+        "opportunities": [
+            "Explore automated listing search and recommendations.",
+            "Explore routing and qualifying incoming enquiries.",
+            "Explore multilingual enquiry assistance.",
+            "Explore a unified inbound contact workflow."
+        ],
+        "ai_status": "disabled",
+        "analyzed_at": "2026-12-08T14:13:20+00:00",
+        "mode": "demo",
+        "attribution": "Synthetic demonstration data",
+        "first_seen": "2026-12-08T14:13:20+00:00",
+        "last_seen": "2026-12-08T14:13:21+00:00"
+    },
+    {
+        "key": "beta.example",
+        "name": "Beta Homes (DEMO)",
+        "city": "Poznań",
+        "website": "https://beta.example/",
+        "source": "fixture:node/3",
+        "score": 45,
+        "priority": "review",
+        "website_status": "ok",
+        "contact_page": "https://beta.example/kontakt",
+        "evidence": [
+            {
+                "id": "category",
+                "points": 25,
+                "description": "Agency category from discovery source",
+                "url": "fixture:node/3"
+            },
+            {
+                "id": "website",
+                "points": 10,
+                "description": "Public HTML homepage retrieved",
+                "url": "https://beta.example/"
+            },
+            {
+                "id": "contact",
+                "points": 10,
+                "description": "Contact page link found",
+                "url": "https://beta.example/"
+            }
+        ],
+        "opportunities": [
+            "Explore a unified inbound contact workflow."
+        ],
+        "ai_status": "disabled",
+        "analyzed_at": "2026-12-08T14:13:21+00:00",
+        "mode": "demo",
+        "attribution": "Synthetic demonstration data",
+        "first_seen": "2026-12-08T14:13:21+00:00",
+        "last_seen": "2026-12-08T14:13:21+00:00"
+    },
+    {
+        "key": "blocked.example",
+        "name": "Blocked Realty (DEMO)",
+        "city": "Poznań",
+        "website": "https://blocked.example/",
+        "source": "fixture:node/5",
+        "score": 25,
+        "priority": "insufficient_data",
+        "website_status": "robots_disallowed",
+        "contact_page": "",
+        "evidence": [
+            {
+                "id": "category",
+                "points": 25,
+                "description": "Agency category from discovery source",
+                "url": "fixture:node/5"
+            }
+        ],
+        "opportunities": [],
+        "ai_status": "disabled",
+        "analyzed_at": "2026-12-08T14:13:20+00:00",
+        "mode": "demo",
+        "attribution": "Synthetic demonstration data",
+        "first_seen": "2026-12-08T14:13:20+00:00",
+        "last_seen": "2026-12-08T14:13:21+00:00"
+    },
+    {
+        "key": "osm:node/4",
+        "name": "No Website Realty (DEMO)",
+        "city": "Poznań",
+        "website": "",
+        "source": "fixture:node/4",
+        "score": 25,
+        "priority": "insufficient_data",
+        "website_status": "no_website",
+        "contact_page": "",
+        "evidence": [
+            {
+                "id": "category",
+                "points": 25,
+                "description": "Agency category from discovery source",
+                "url": "fixture:node/4"
+            }
+        ],
+        "opportunities": [],
+        "ai_status": "disabled",
+        "analyzed_at": "2026-12-08T14:13:20+00:00",
+        "mode": "demo",
+        "attribution": "Synthetic demonstration data",
+        "first_seen": "2026-12-08T14:13:20+00:00",
+        "last_seen": "2026-12-08T14:13:21+00:00"
+    }
+]

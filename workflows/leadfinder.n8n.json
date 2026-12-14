@@ -1,0 +1,136 @@
+{
+  "name": "LeadFinder Poland | autonomous discovery",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "004a82ea-e3e4-4c2d-a51b-94555f21a272",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "df13d89a-b490-47a6-b8cc-006bb76f41ef",
+      "name": "Daily 09 Warsaw",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json: {mode: 'demo', city: 'poznan', max_leads: 6, refresh_days: 7, ai: false}}];"
+      },
+      "id": "a2a12af1-9814-4c6d-982a-9f8428e06840",
+      "name": "Search Configuration",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://lead-api:8000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "ee4ae57d-a5a2-4e59-831e-c26f8fadfb36",
+      "name": "Run Lead Discovery",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nif (!['ok', 'partial'].includes(r.status)) { throw new Error('Lead discovery failed: ' + (r.error_type || 'unknown') + ' | run ' + r.run_id); }\nreturn [{json: {...r, message: `${r.new} new, ${r.updated} updated, ${r.fresh_skipped} fresh skipped; ${r.high} high priority; ${r.errors} issues`, dashboard: `http://localhost:8000/?mode=${r.mode}`}}];"
+      },
+      "id": "e3e8bcd1-860a-4043-b22b-2e77adc1f47f",
+      "name": "Check Run and Summarize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 09 Warsaw": {
+      "main": [
+        [
+          {
+            "node": "Search Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Configuration": {
+      "main": [
+        [
+          {
+            "node": "Run Lead Discovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Lead Discovery": {
+      "main": [
+        [
+          {
+            "node": "Check Run and Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Warsaw"
+  },
+  "pinData": {}
+}

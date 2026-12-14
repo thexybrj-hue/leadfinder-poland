@@ -1,0 +1,20 @@
+{
+    "run_id": "448118f4-d8c7-40ee-ae9d-8fbd1edd6c43",
+    "mode": "demo",
+    "city": "poznan",
+    "started_at": "2026-12-08T14:13:21+00:00",
+    "status": "ok",
+    "discovered": 5,
+    "source_duplicates": 1,
+    "fresh_skipped": 4,
+    "deferred": 0,
+    "new": 0,
+    "updated": 0,
+    "high": 0,
+    "review": 0,
+    "insufficient_data": 0,
+    "errors": 0,
+    "ai_fallbacks": 0,
+    "duration_seconds": 0.0,
+    "finished_at": "2026-12-08T14:13:21+00:00"
+}

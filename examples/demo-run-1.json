@@ -1,0 +1,26 @@
+{
+    "run_id": "b78d2386-50b0-4c41-b2a0-cd7cb594d8db",
+    "mode": "demo",
+    "city": "poznan",
+    "started_at": "2026-12-08T14:13:20+00:00",
+    "status": "partial",
+    "discovered": 5,
+    "source_duplicates": 1,
+    "fresh_skipped": 0,
+    "deferred": 0,
+    "new": 4,
+    "updated": 0,
+    "high": 1,
+    "review": 1,
+    "insufficient_data": 2,
+    "errors": 1,
+    "ai_fallbacks": 0,
+    "processing_issues": [
+        {
+            "key": "blocked.example",
+            "type": "robots_disallowed"
+        }
+    ],
+    "duration_seconds": 0.52,
+    "finished_at": "2026-12-08T14:13:21+00:00"
+}

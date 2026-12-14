@@ -1,0 +1,7 @@
+{"elements":[
+ {"type":"node","id":1,"tags":{"name":"Alpha Realty (DEMO)","office":"estate_agent","website":"https://alpha.example/"}},
+ {"type":"way","id":2,"tags":{"name":"Alpha duplicate (DEMO)","office":"estate_agent","website":"https://www.alpha.example/"}},
+ {"type":"node","id":3,"tags":{"name":"Beta Homes (DEMO)","office":"estate_agent","website":"https://beta.example/"}},
+ {"type":"node","id":4,"tags":{"name":"No Website Realty (DEMO)","office":"estate_agent"}},
+ {"type":"node","id":5,"tags":{"name":"Blocked Realty (DEMO)","office":"estate_agent","website":"https://blocked.example/"}}
+]}

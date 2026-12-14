@@ -1,0 +1,4 @@
+Graph valid; config and summary JS executed with mocked n8n context.
+4 new, 0 updated, 0 fresh skipped; 1 high priority; 1 issues
+Failure propagation: Lead discovery failed: ConnectionError | run test
+Actual n8n runtime/import not tested in this environment.
